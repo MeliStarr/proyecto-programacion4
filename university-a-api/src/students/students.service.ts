@@ -139,7 +139,6 @@ export class StudentsService implements OnModuleInit {
             promedioGeneral: Number(promedioGeneral.toFixed(2)),
         };
     }
-
 }
     /*findAll(): Student[] {
         return this.students;

@@ -71,6 +71,6 @@ export const STUDENTS: Student[] = [
     promedio: 76,
     documento: '12345606',
     email: 'patrick.jane@gmail.com',
-    estado: 'RETIRADO'
+    estado: 'INACTIVO'
   }
 ];

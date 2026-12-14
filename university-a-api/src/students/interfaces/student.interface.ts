@@ -10,7 +10,7 @@ export interface Student {
   email: string;
   estado:'ACTIVO' | 'INACTIVO' | 'GRADUADO' | 'RETIRADO';
 }
-//select*from  students
+//select*from  students//
 //where estado = 'ACTIVO'
 //return this.repository.find({ where: 
 // { estado: 'ACTIVO' } 
