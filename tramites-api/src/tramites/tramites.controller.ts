@@ -7,7 +7,7 @@ export class TramitesController {
 
   @Post('certificados')
   crearCertificado(
-    @Body()//recibe los datos enviados
+    @Body()
     datos: {
       codigoEstudiante: string;
       universidad: string;
@@ -15,6 +15,38 @@ export class TramitesController {
     },
   ) {
     return this.tramitesService.crearCertificado(
+      datos.codigoEstudiante,
+      datos.universidad,
+      datos.motivo,
+    );
+  }
+
+  @Post('historiales')
+  crearHistorial(
+    @Body()
+    datos: {
+      codigoEstudiante: string;
+      universidad: string;
+      motivo?: string;
+    },
+  ) {
+    return this.tramitesService.crearHistorial(
+      datos.codigoEstudiante,
+      datos.universidad,
+      datos.motivo,
+    );
+  }
+
+  @Post('constancias')
+  crearConstancia(
+    @Body()
+    datos: {
+      codigoEstudiante: string;
+      universidad: string;
+      motivo?: string;
+    },
+  ) {
+    return this.tramitesService.crearConstancia(
       datos.codigoEstudiante,
       datos.universidad,
       datos.motivo,

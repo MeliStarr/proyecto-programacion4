@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="./native-ui/prefs.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestión de trámites universitarios - UniConnect SCZ">
+    <title>Trámites - UniConnect SCZ</title>
+
+    <link rel="icon" type="image/x-icon" href="./assets/favicon-9EIT7vLh.ico">
+    <link rel="stylesheet" href="./native-ui/base.css">
+    <link rel="stylesheet" href="./native-ui/template.css">
+    <script src="./native-ui/page.js" defer></script>
+
+    <link rel="stylesheet" crossorigin href="./assets/main-BDBGOxQo.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-uFUEv0V8.css">
+
+    <style>
+        .tramite-card {
+            background: var(--card-bg, #fff);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.06);
+            height: 100%;
+        }
+
+        .tramite-card h4 {
+            margin-bottom: 20px;
+        }
+
+        #statusMessage {
+            display: none;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+        }
+
+        #statusMessage.success {
+            display: block;
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        #statusMessage.error {
+            display: block;
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        #statusMessage.loading {
+            display: block;
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        #requestsTable td {
+            vertical-align: middle;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="visually-hidden-focusable">
+        Saltar al contenido
+    </a>
+
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <h5>
+                    <i class="bi bi-mortarboard-fill"></i>
+                    UniConnect SCZ
+                </h5>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Cerrar menú">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Menú principal">
+
+            <div class="menu-section">
+                <div class="menu-section-title">Principal</div>
+
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index-1.html">
+                            <i class="bi bi-speedometer2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="all-students.html">
+                            <i class="bi bi-people"></i>
+                            <span>Estudiantes</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="careers.html">
+                            <i class="bi bi-building"></i>
+                            <span>Universidades</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Servicios</div>
+
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="tramites.html">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Trámites</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </nav>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <header class="navbar top-navbar">
+            <div class="container-fluid d-flex align-items-center h-100">
+
+                <button type="button"
+                        class="hamburger-menu"
+                        id="sidebarToggle"
+                        aria-label="Abrir menú"
+                        aria-controls="sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <nav aria-label="Ruta de navegación"
+                     class="d-none d-lg-block ms-3">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item">
+                            <a href="index-1.html">UniConnect</a>
+                        </li>
+                        <li class="breadcrumb-item active">Trámites</li>
+                    </ol>
+                </nav>
+
+                <div class="navbar-brand d-lg-none fw-bold me-auto">
+                    UniConnect SCZ
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <span class="text-muted">
+                    <i class="bi bi-mortarboard-fill me-1"></i>
+                    Sistema universitario
+                </span>
+
+            </div>
+        </header>
+
+        <main class="dashboard-content" id="main-content">
+
+            <div class="container-fluid">
+
+                <div class="dashboard-row mb-4">
+                    <div>
+                        <h2 class="mb-2">Gestión de trámites</h2>
+                        <p class="text-muted">
+                            Solicita documentos académicos y consulta el estado de tus solicitudes.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="statusMessage" role="alert"></div>
+
+                <div class="dashboard-row">
+
+                    <div class="dashboard-grid grid-cols-1">
+
+                        <div class="tramite-card">
+
+                            <h4 class="dashboard-card-title">
+                                <i class="bi bi-file-earmark-plus me-2"></i>
+                                Nueva solicitud
+                            </h4>
+
+                            <form id="tramiteForm">
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="codigoEstudiante" class="form-label">
+                                            Código del estudiante
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="codigoEstudiante"
+                                               placeholder="Ej. EST001"
+                                               required>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="universidad" class="form-label">
+                                            Universidad
+                                        </label>
+
+                                        <select class="form-select"
+                                                id="universidad"
+                                                required>
+                                            <option value="">Selecciona una universidad</option>
+                                            <option value="Universidad A">UPDS</option>
+                                            <option value="Universidad B">UNIVALLE</option>
+                                            <option value="Universidad C">EMI</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="tipoTramite" class="form-label">
+                                            Tipo de trámite
+                                        </label>
+
+                                        <select class="form-select"
+                                                id="tipoTramite"
+                                                required>
+                                            <option value="">Selecciona un trámite</option>
+                                            <option value="certificados">Certificado de estudios</option>
+                                            <option value="historiales">Historial académico</option>
+                                            <option value="constancias">Constancia de inscripción</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="motivo" class="form-label">
+                                            Motivo de la solicitud
+                                        </label>
+
+                                        <textarea class="form-control"
+                                                  id="motivo"
+                                                  rows="3"
+                                                  placeholder="Escribe el motivo de tu solicitud..."
+                                                  required></textarea>
+                                    </div>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-primary"
+                                        id="submitButton">
+                                    <i class="bi bi-send me-2"></i>
+                                    Enviar solicitud
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-row mt-4">
+
+                    <div class="dashboard-grid grid-cols-1">
+
+                        <div class="tramite-card">
+
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                                <h4 class="dashboard-card-title mb-0">
+                                    <i class="bi bi-list-check me-2"></i>
+                                    Mis solicitudes
+                                </h4>
+
+                                <button type="button"
+                                        class="btn btn-outline-primary"
+                                        id="refreshButton">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>
+                                    Actualizar
+                                </button>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-hover" id="requestsTable">
+
+                                    <thead>
+                                        <tr>
+                                            <th>N.º</th>
+                                            <th>Código estudiante</th>
+                                            <th>Universidad</th>
+                                            <th>Tipo de trámite</th>
+                                            <th>Fecha</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="requestsTableBody">
+                                        <tr>
+                                            <td colspan="6" class="empty-message">
+                                                Cargando solicitudes...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0">UniConnect SCZ</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">Sistema integrado de universidades</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3004/tramites';
+
+        const form = document.getElementById('tramiteForm');
+        const statusMessage = document.getElementById('statusMessage');
+        const tableBody = document.getElementById('requestsTableBody');
+        const submitButton = document.getElementById('submitButton');
+        const refreshButton = document.getElementById('refreshButton');
+
+        function showMessage(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = type;
+        }
+
+        function obtenerNombreTipo(tipo) {
+            const nombres = {
+                CERTIFICADO_ESTUDIOS: 'Certificado de estudios',
+                HISTORIAL_ACADEMICO: 'Historial académico',
+                CONSTANCIA_INSCRIPCION: 'Constancia de inscripción'
+            };
+
+            return nombres[tipo] || tipo || 'No especificado';
+        }
+
+        function formatearFecha(fecha) {
+            if (!fecha) return 'No disponible';
+
+            const date = new Date(fecha);
+
+            if (isNaN(date.getTime())) return 'No disponible';
+
+            return date.toLocaleDateString('es-BO');
+        }
+
+        async function cargarSolicitudes() {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        Cargando solicitudes...
+                    </td>
+                </tr>
+            `;
+
+            try {
+                const response = await fetch(`${API_URL}/solicitudes`);
+
+                if (!response.ok) {
+                    throw new Error('Error HTTP: ' + response.status);
+                }
+
+                const solicitudes = await response.json();
+
+                if (!Array.isArray(solicitudes) || solicitudes.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Todavía no hay solicitudes registradas.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tableBody.innerHTML = solicitudes.map(solicitud => `
+                    <tr>
+                        <td>${solicitud.id ?? '-'}</td>
+                        <td>${solicitud.codigoEstudiante ?? '-'}</td>
+                        <td>${solicitud.universidad ?? '-'}</td>
+                        <td>${obtenerNombreTipo(solicitud.tipoTramite)}</td>
+                        <td>${formatearFecha(solicitud.fechaSolicitud)}</td>
+                        <td>
+                            <span class="status-badge">
+                                ${solicitud.estado ?? 'PENDIENTE'}
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+
+            } catch (error) {
+                console.error(error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No se pudieron cargar las solicitudes.
+                            Verifica que la API esté funcionando.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const codigoEstudiante =
+                document.getElementById('codigoEstudiante').value.trim();
+
+            const universidad =
+                document.getElementById('universidad').value;
+
+            const tipoTramite =
+                document.getElementById('tipoTramite').value;
+
+            const motivo =
+                document.getElementById('motivo').value.trim();
+
+            if (!codigoEstudiante || !universidad || !tipoTramite || !motivo) {
+                showMessage('Completa todos los campos.', 'error');
+                return;
+            }
+
+            const datos = {
+                codigoEstudiante,
+                universidad,
+                motivo
+            };
+
+            submitButton.disabled = true;
+
+            showMessage('Enviando solicitud...', 'loading');
+
+            try {
+                const response = await fetch(`${API_URL}/${tipoTramite}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                if (!response.ok) {
+                    const error = await response.text();
+                    throw new Error(error || 'Error HTTP: ' + response.status);
+                }
+
+                await response.json();
+
+                showMessage('¡Solicitud registrada correctamente!', 'success');
+
+                form.reset();
+
+                await cargarSolicitudes();
+
+            } catch (error) {
+                console.error(error);
+
+                showMessage(
+                    'No se pudo registrar la solicitud. Verifica que la API esté iniciada y permita la conexión desde el navegador.',
+                    'error'
+                );
+
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        refreshButton.addEventListener('click', cargarSolicitudes);
+
+        cargarSolicitudes();
+    </script>
+
+</body>
+</html>
