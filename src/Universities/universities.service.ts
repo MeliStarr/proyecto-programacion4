@@ -13,7 +13,7 @@ export class UniversitiesService {
   ) {}
 
   async findAll() {
-    const [universityA, universityB, universityC] = await Promise.all([
+    const [universityA, universityB, universityC] = await Promise.all([//para consultar las tres api
       this.universityAAdapter.getAcademicRecords(),
       this.universityBAdapter.getAcademicRecords(),
       this.universityCAdapter.getAcademicRecords(),

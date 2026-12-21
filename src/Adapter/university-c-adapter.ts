@@ -5,11 +5,11 @@ import { UniversitiesProvider } from '../interface/university-provider.interface
 @Injectable()
 export class UniversityCAdapter implements UniversitiesProvider {
 
-  async getAcademicRecords(): Promise<AcademicRecord[]> {
+  async getAcademicRecords(): Promise<AcademicRecord[]> {//obtiene a la uniC y devuelve lista en el formato nuevo
 
     const url = process.env.UNIVERSITY_C_API_URL;
 
-    const response = await fetch(`${url}/students`);
+    const response = await fetch(`${url}/students`);//api de la universidad C
 
     if (!response.ok) {
       throw new Error('Error al consultar Universidad C');
