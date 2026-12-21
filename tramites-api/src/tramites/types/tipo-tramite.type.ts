@@ -1,0 +1,4 @@
+export type TipoTramite =
+  | 'CERTIFICADO_ESTUDIOS'
+  | 'HISTORIAL_ACADEMICO'
+  | 'CONSTANCIA_INSCRIPCION';

@@ -26,6 +26,19 @@ services:
     volumes:
       - university_b_data:/var/lib/mysql
 
+  university-c-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: university-c-db
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${UNIVERSITY_C_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:1435:1433"
+    volumes:
+      - university_c_data:/var/opt/mssql
+
 volumes:
   university_a_data:
   university_b_data:
+  university_c_data:

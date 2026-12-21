@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="./native-ui/prefs.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UniConnect - Panel de administración universitaria">
+
+    <title>UniConnect - Dashboard</title>
+
+    <link rel="icon" type="image/x-icon" href="./assets/favicon-9EIT7vLh.ico">
+
+    <!-- Estilos originales de Kiaalap -->
+    <link rel="stylesheet" href="./native-ui/base.css">
+    <link rel="stylesheet" href="./native-ui/template.css">
+
+    <script src="./native-ui/labels.js" defer></script>
+    <script src="./native-ui/page.js" defer></script>
+
+    <script type="module" crossorigin src="./assets/rolldown-runtime-BLXQ4ufn.js"></script>
+    <script type="module" crossorigin src="./assets/main-CjDfu058.js"></script>
+    <script type="module" crossorigin src="./assets/reports-Id5ujF_I.js"></script>
+    <script type="module" crossorigin src="./assets/chart-runtime-BASeyp4u.js"></script>
+
+    <link rel="stylesheet" crossorigin href="./assets/main-BDBGOxQo.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-uFUEv0V8.css">
+    <link rel="stylesheet" crossorigin href="./assets/charts-layout-C732DjRu.css">
+
+    <!-- Librerías para generar Word y Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+    <style>
+        .chart-container {
+            position: relative;
+            height: 280px;
+        }
+
+        .university-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 105px;
+            height: 30px;
+            border-radius: 5px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+
+        .label-upds { background: #3575b9; }
+        .label-univalle { background: #388568; }
+        .label-emi { background: #b58b24; }
+
+        .dashboard-message {
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+        }
+
+        /* SECCIÓN DE INFORMES */
+        .report-card {
+            border-left: 4px solid #388568;
+        }
+
+        .report-description {
+            color: #6c757d;
+            font-size: 13px;
+        }
+
+        .report-button {
+            min-width: 190px;
+            padding: 11px 18px;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .report-icon {
+            font-size: 22px;
+            margin-right: 8px;
+        }
+
+        .report-message {
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="#main-content" class="visually-hidden-focusable">
+    Ir al contenido principal
+</a>
+
+<div class="search-backdrop" id="searchBackdrop"></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+        <div class="sidebar-brand">
+            <h5>
+                <i class="bi bi-mortarboard-fill"></i>
+                UniConnect
+            </h5>
+
+            <button type="button" class="sidebar-close" id="sidebarClose"
+                    aria-label="Cerrar menú">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menú principal">
+
+        <div class="menu-section">
+            <div class="menu-section-title">Principal</div>
+
+            <ul class="nav flex-column">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="index-1.html">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="all-students.html">
+                        <i class="bi bi-people"></i>
+                        <span>Estudiantes</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="menu-section">
+            <ul class="nav flex-column">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="careers.html">
+                        <i class="bi bi-building"></i>
+                        <span>Universidades</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+    </nav>
+</aside>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="main-wrapper" id="mainWrapper">
+
+    <!-- HEADER -->
+    <header class="navbar top-navbar">
+        <div class="container-fluid d-flex align-items-center h-100">
+
+            <button type="button" class="hamburger-menu"
+                    id="sidebarToggle" aria-label="Abrir menú">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <nav aria-label="Ruta de navegación"
+                 class="d-none d-lg-block ms-3">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item">
+                        <a href="index-1.html">Inicio</a>
+                    </li>
+                    <li class="breadcrumb-item active">Dashboard</li>
+                </ol>
+            </nav>
+
+            <div class="navbar-brand d-lg-none fw-bold me-auto">
+                UniConnect
+            </div>
+
+            <div class="flex-grow-1 d-none d-lg-block"></div>
+
+            <div class="d-flex align-items-center gap-2">
+
+                <div class="dropdown">
+                    <button type="button"
+                            class="btn btn-light d-flex align-items-center"
+                            data-bs-toggle="dropdown">
+                        <span class="user-avatar me-2">UC</span>
+                        <span class="d-none d-md-inline">Administrador</span>
+                        <i class="bi bi-chevron-down ms-1"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <span class="dropdown-item-text">
+                                Sistema UniConnect
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <main class="dashboard-content" id="main-content">
+
+        <div class="container-fluid">
+
+            <!-- TÍTULO -->
+            <div class="mb-4">
+                <h1 class="h3 font-bold">Panel de administración</h1>
+                <p class="text-muted text-sm">
+                    Información académica integrada de las tres universidades.
+                </p>
+            </div>
+
+            <!-- TARJETAS DE ESTADÍSTICAS -->
+            <div class="dashboard-row">
+                <div class="dashboard-grid grid-cols-4">
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-body text-center">
+                            <div class="mb-3">
+                                <div class="stat-icon-large bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                                     style="width:60px;height:60px;">
+                                    <i class="bi bi-people"
+                                       style="font-size:24px;color:#0d6efd;"></i>
+                                </div>
+                            </div>
+
+                            <div id="totalStudents"
+                                 class="stat-value text-primary fw-bold mb-1"
+                                 style="font-size:2rem;">0</div>
+
+                            <div class="stat-label text-muted mb-2">
+                                Total de estudiantes
+                            </div>
+
+                            <div class="text-muted small">
+                                Registros integrados
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-body text-center">
+                            <div class="mb-3">
+                                <div class="stat-icon-large bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                                     style="width:60px;height:60px;">
+                                    <i class="bi bi-person-check"
+                                       style="font-size:24px;color:#198754;"></i>
+                                </div>
+                            </div>
+
+                            <div id="activeStudents"
+                                 class="stat-value text-success fw-bold mb-1"
+                                 style="font-size:2rem;">0</div>
+
+                            <div class="stat-label text-muted mb-2">
+                                Estudiantes activos
+                            </div>
+
+                            <div class="text-muted small">
+                                Estado académico activo
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-body text-center">
+                            <div class="mb-3">
+                                <div class="stat-icon-large bg-info bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                                     style="width:60px;height:60px;">
+                                    <i class="bi bi-building"
+                                       style="font-size:24px;color:#0dcaf0;"></i>
+                                </div>
+                            </div>
+
+                            <div id="connectedUniversities"
+                                 class="stat-value text-info fw-bold mb-1"
+                                 style="font-size:2rem;">0</div>
+
+                            <div class="stat-label text-muted mb-2">
+                                Universidades conectadas
+                            </div>
+
+                            <div class="text-muted small">
+                                Instituciones con registros
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-body text-center">
+                            <div class="mb-3">
+                                <div class="stat-icon-large bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                                     style="width:60px;height:60px;">
+                                    <i class="bi bi-mortarboard"
+                                       style="font-size:24px;color:#ffc107;"></i>
+                                </div>
+                            </div>
+
+                            <div id="generalAverage"
+                                 class="stat-value text-warning fw-bold mb-1"
+                                 style="font-size:2rem;">0.00</div>
+
+                            <div class="stat-label text-muted mb-2">
+                                Promedio académico general
+                            </div>
+
+                            <div class="text-muted small">
+                                Promedio de los registros
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- GRÁFICOS -->
+            <div class="dashboard-row">
+                <div class="dashboard-grid grid-cols-2">
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h5 class="dashboard-card-title mb-0">
+                                Estudiantes por universidad
+                            </h5>
+                        </div>
+
+                        <div class="dashboard-card-body">
+                            <div class="chart-container">
+                                <canvas id="universityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h5 class="dashboard-card-title mb-0">
+                                Estados académicos
+                            </h5>
+                        </div>
+
+                        <div class="dashboard-card-body">
+                            <div class="chart-container">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- INFORMACIÓN ADICIONAL -->
+            <div class="dashboard-row">
+                <div class="dashboard-grid grid-cols-3">
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h6 class="dashboard-card-title">UPDS</h6>
+                        </div>
+                        <div class="dashboard-card-body text-center">
+                            <div id="countUPDS"
+                                 class="fw-bold text-primary"
+                                 style="font-size:2rem;">0</div>
+                            <span class="text-muted">Estudiantes registrados</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h6 class="dashboard-card-title">UNIVALLE</h6>
+                        </div>
+                        <div class="dashboard-card-body text-center">
+                            <div id="countUNIVALLE"
+                                 class="fw-bold text-success"
+                                 style="font-size:2rem;">0</div>
+                            <span class="text-muted">Estudiantes registrados</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h6 class="dashboard-card-title">EMI</h6>
+                        </div>
+                        <div class="dashboard-card-body text-center">
+                            <div id="countEMI"
+                                 class="fw-bold"
+                                 style="font-size:2rem;color:#b58b24;">0</div>
+                            <span class="text-muted">Estudiantes registrados</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MEJORES PROMEDIOS -->
+            <div class="dashboard-row">
+                <div class="dashboard-grid grid-cols-1">
+
+                    <div class="dashboard-card">
+
+                        <div class="dashboard-card-header d-flex justify-content-between align-items-center">
+                            <h5 class="dashboard-card-title mb-0">
+                                Mejores promedios académicos
+                            </h5>
+
+                            <a href="all-students.html"
+                               class="btn btn-outline-primary btn-sm">
+                                Ver todos los estudiantes
+                            </a>
+                        </div>
+
+                        <div class="dashboard-card-body">
+
+                            <div id="topStudents"
+                                 class="list-group list-group-flush">
+                                <div class="dashboard-message">
+                                    Cargando estudiantes...
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- GENERAR INFORMES -->
+            <div class="dashboard-row">
+                <div class="dashboard-grid grid-cols-1">
+
+                    <div class="dashboard-card report-card">
+
+                        <div class="dashboard-card-header">
+                            <h5 class="dashboard-card-title mb-0">
+                                <i class="bi bi-file-earmark-bar-graph me-2"></i>
+                                Generar informes
+                            </h5>
+                        </div>
+
+                        <div class="dashboard-card-body">
+
+                            <p class="report-description mb-4">
+                                Descarga informes con la información académica
+                                actualizada de UPDS, UNIVALLE y EMI.
+                            </p>
+
+                            <div class="d-flex flex-wrap gap-3">
+
+                                <button
+                                    type="button"
+                                    id="btnWord"
+                                    class="btn btn-primary report-button">
+
+                                    <i class="bi bi-file-earmark-word report-icon"></i>
+                                    Generar informe Word
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="btnExcel"
+                                    class="btn btn-success report-button">
+
+                                    <i class="bi bi-file-earmark-excel report-icon"></i>
+                                    Generar reporte Excel
+                                </button>
+
+                            </div>
+
+                            <div id="reportMessage" class="report-message">
+                                Los informes se generarán utilizando los datos
+                                recibidos del Adapter.
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ESTADO DE CONEXIÓN -->
+            <div class="dashboard-row">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-body">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-arrow-repeat me-2 text-primary"></i>
+                            <span id="connectionMessage" class="text-muted small">
+                                Conectando con el Adapter...
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        &copy; 2026 UniConnect. Todos los derechos reservados.
+                    </p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        Sistema de integración universitaria
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- CONEXIÓN CON EL ADAPTER Y GENERACIÓN DE INFORMES -->
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+
+    const API_URL =
+        'http://localhost:3000/universities/academic-records';
+
+    let universityChart = null;
+    let statusChart = null;
+
+    // Guardamos los estudiantes recibidos del Adapter.
+    let currentStudents = [];
+
+    const universities = {
+        1: {
+            name: 'UPDS',
+            color: '#3575b9',
+            labelClass: 'label-upds'
+        },
+        2: {
+            name: 'UNIVALLE',
+            color: '#388568',
+            labelClass: 'label-univalle'
+        },
+        3: {
+            name: 'EMI',
+            color: '#b58b24',
+            labelClass: 'label-emi'
+        }
+    };
+
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, function (char) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            }[char];
+        });
+    }
+
+    function getUniversity(id) {
+        return universities[id] || {
+            name: 'Otra universidad',
+            color: '#6c757d',
+            labelClass: ''
+        };
+    }
+
+    function getStatus(status) {
+        const statuses = {
+            ACTIVE: 'Activo',
+            INACTIVE: 'Inactivo',
+            GRADUATED: 'Graduado',
+            RETIRED: 'Retirado'
+        };
+
+        return statuses[String(status ?? '').toUpperCase()] ||
+            status ||
+            'Sin estado';
+    }
+
+    function showError(message) {
+        document.getElementById('connectionMessage').textContent = message;
+
+        document.getElementById('topStudents').innerHTML = `
+            <div class="dashboard-message">
+                ${escapeHTML(message)}
+            </div>
+        `;
+    }
+
+    function renderTopStudents(students) {
+
+        const container = document.getElementById('topStudents');
+
+        const topStudents = students
+            .filter(student =>
+                Number.isFinite(Number(student.average)) &&
+                student.average !== null &&
+                student.average !== ''
+            )
+            .sort((a, b) =>
+                Number(b.average) - Number(a.average)
+            )
+            .slice(0, 5);
+
+        if (topStudents.length === 0) {
+            container.innerHTML = `
+                <div class="dashboard-message">
+                    No hay promedios disponibles.
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = topStudents.map((student, index) => {
+
+            const university = getUniversity(student.universityId);
+
+            return `
+                <div class="list-group-item d-flex align-items-center px-0 py-3">
+
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                         style="width:40px;height:40px;">
+                        <strong>${index + 1}</strong>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">
+                            ${escapeHTML(student.fullname)}
+                        </h6>
+
+                        <small class="text-muted">
+                            ${escapeHTML(student.program || 'Carrera no especificada')}
+                        </small>
+
+                        <div class="small text-muted">
+                            ${escapeHTML(university.name)}
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        <strong class="text-success">
+                            ${Number(student.average).toFixed(2)}
+                        </strong>
+                        <div class="small text-muted">Promedio</div>
+                    </div>
+
+                </div>
+            `;
+
+        }).join('');
+    }
+
+    function renderCharts(students) {
+
+        const counts = {
+            UPDS: students.filter(s => Number(s.universityId) === 1).length,
+            UNIVALLE: students.filter(s => Number(s.universityId) === 2).length,
+            EMI: students.filter(s => Number(s.universityId) === 3).length
+        };
+
+        const statuses = {
+            ACTIVE: students.filter(s =>
+                String(s.status).toUpperCase() === 'ACTIVE'
+            ).length,
+
+            INACTIVE: students.filter(s =>
+                String(s.status).toUpperCase() === 'INACTIVE'
+            ).length,
+
+            GRADUATED: students.filter(s =>
+                String(s.status).toUpperCase() === 'GRADUATED'
+            ).length,
+
+            RETIRED: students.filter(s =>
+                String(s.status).toUpperCase() === 'RETIRED'
+            ).length
+        };
+
+        if (typeof Chart === 'undefined') {
+            document.getElementById('connectionMessage').textContent =
+                'Datos cargados. No se encontró Chart.js.';
+            return;
+        }
+
+        if (universityChart) universityChart.destroy();
+        if (statusChart) statusChart.destroy();
+
+        universityChart = new Chart(
+            document.getElementById('universityChart'),
+            {
+                type: 'bar',
+                data: {
+                    labels: ['UPDS', 'UNIVALLE', 'EMI'],
+                    datasets: [{
+                        label: 'Estudiantes',
+                        data: [
+                            counts.UPDS,
+                            counts.UNIVALLE,
+                            counts.EMI
+                        ],
+                        backgroundColor: [
+                            '#3575b9',
+                            '#388568',
+                            '#b58b24'
+                        ],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            }
+        );
+
+        statusChart = new Chart(
+            document.getElementById('statusChart'),
+            {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Activos',
+                        'Inactivos',
+                        'Graduados',
+                        'Retirados'
+                    ],
+                    datasets: [{
+                        data: [
+                            statuses.ACTIVE,
+                            statuses.INACTIVE,
+                            statuses.GRADUATED,
+                            statuses.RETIRED
+                        ],
+                        backgroundColor: [
+                            '#198754',
+                            '#dc3545',
+                            '#0d6efd',
+                            '#ffc107'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            }
+        );
+    }
+
+    // ==========================================
+    // FUNCIONES PARA GENERAR LOS INFORMES
+    // ==========================================
+
+    function getReportData() {
+
+        const students = currentStudents;
+
+        const totals = {
+            1: 0,
+            2: 0,
+            3: 0
+        };
+
+        const careers = {};
+
+        students.forEach(student => {
+
+            const id = Number(student.universityId);
+
+            if (universities[id]) {
+                totals[id]++;
+            }
+
+            const program = student.program?.trim() ||
+                'Carrera no especificada';
+
+            const key = id + '-' + program;
+
+            if (!careers[key]) {
+                careers[key] = {
+                    university: getUniversity(id).name,
+                    program: program,
+                    quantity: 0
+                };
+            }
+
+            careers[key].quantity++;
+        });
+
+        const averages = students
+            .filter(student =>
+                student.average !== null &&
+                student.average !== undefined &&
+                student.average !== '' &&
+                Number.isFinite(Number(student.average))
+            )
+            .map(student => Number(student.average));
+
+        const generalAverage = averages.length
+            ? averages.reduce((sum, value) => sum + value, 0) / averages.length
+            : 0;
+
+        const active = students.filter(student =>
+            String(student.status).toUpperCase() === 'ACTIVE'
+        ).length;
+
+        return {
+            students,
+            totals,
+            careers: Object.values(careers),
+            total: students.length,
+            active,
+            generalAverage
+        };
+    }
+
+    function downloadBlob(blob, filename) {
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function setReportMessage(message, isError = false) {
+
+        const element = document.getElementById('reportMessage');
+
+        element.textContent = message;
+
+        element.style.color = isError ? '#dc3545' : '#198754';
+    }
+
+    // GENERAR WORD
+    async function generateWord() {
+
+        if (!currentStudents.length) {
+            setReportMessage(
+                'No hay estudiantes disponibles para generar el informe.',
+                true
+            );
+            return;
+        }
+
+        if (typeof docx === 'undefined') {
+            setReportMessage(
+                'No se pudo cargar la librería de Word. Revisa tu conexión a Internet.',
+                true
+            );
+            return;
+        }
+
+        try {
+
+            setReportMessage('Generando documento Word...');
+
+            const {
+                Document,
+                Packer,
+                Paragraph,
+                TextRun,
+                HeadingLevel
+            } = docx;
+
+            const data = getReportData();
+
+            const children = [];
+
+            children.push(
+                new Paragraph({
+                    text: 'UniConnect SCZ',
+                    heading: HeadingLevel.TITLE
+                })
+            );
+
+            children.push(
+                new Paragraph({
+                    text: 'INFORME ACADÉMICO GENERAL',
+                    heading: HeadingLevel.HEADING_1
+                })
+            );
+
+            children.push(
+                new Paragraph({
+                    children: [
+                        new TextRun({
+                            text: 'Fecha de generación: ',
+                            bold: true
+                        }),
+                        new TextRun(
+                            new Date().toLocaleString('es-BO')
+                        )
+                    ]
+                })
+            );
+
+            children.push(
+                new Paragraph({
+                    text: '1. Resumen general',
+                    heading: HeadingLevel.HEADING_2
+                })
+            );
+
+            children.push(
+                new Paragraph(`Total de estudiantes: ${data.total}`)
+            );
+
+            children.push(
+                new Paragraph(`Estudiantes activos: ${data.active}`)
+            );
+
+            children.push(
+                new Paragraph(
+                    `Universidades conectadas: ${
+                        Object.values(data.totals).filter(value => value > 0).length
+                    }`
+                )
+            );
+
+            children.push(
+                new Paragraph(
+                    `Promedio académico general: ${data.generalAverage.toFixed(2)}`
+                )
+            );
+
+            children.push(
+                new Paragraph({
+                    text: '2. Estudiantes por universidad',
+                    heading: HeadingLevel.HEADING_2
+                })
+            );
+
+            Object.entries(universities).forEach(([id, university]) => {
+
+                children.push(
+                    new Paragraph(
+                        `${university.name}: ${data.totals[id]} estudiantes`
+                    )
+                );
+
+            });
+
+            children.push(
+                new Paragraph({
+                    text: '3. Estudiantes por carrera',
+                    heading: HeadingLevel.HEADING_2
+                })
+            );
+
+            data.careers.forEach(career => {
+
+                children.push(
+                    new Paragraph(
+                        `${career.university} - ${career.program}: ${career.quantity} estudiantes`
+                    )
+                );
+
+            });
+
+            children.push(
+                new Paragraph({
+                    text: '4. Listado de estudiantes',
+                    heading: HeadingLevel.HEADING_2
+                })
+            );
+
+            data.students.forEach((student, index) => {
+
+                children.push(
+                    new Paragraph({
+                        children: [
+                            new TextRun({
+                                text: `${index + 1}. ${student.fullname || 'Sin nombre'}`,
+                                bold: true
+                            })
+                        ]
+                    })
+                );
+
+                children.push(
+                    new Paragraph(
+                        `Universidad: ${getUniversity(student.universityId).name}`
+                    )
+                );
+
+                children.push(
+                    new Paragraph(
+                        `Carrera: ${student.program || 'No especificada'}`
+                    )
+                );
+
+                children.push(
+                    new Paragraph(
+                        `Matrícula: ${student.enrolment || 'No disponible'}`
+                    )
+                );
+
+                children.push(
+                    new Paragraph(
+                        `Documento: ${student.document || 'No disponible'}`
+                    )
+                );
+
+                children.push(
+                    new Paragraph(
+                        `Promedio: ${
+                            student.average !== null &&
+                            student.average !== undefined &&
+                            student.average !== ''
+                                ? Number(student.average).toFixed(2)
+                                : 'No disponible'
+                        }`
+                    )
+                );
+
+                children.push(
+                    new Paragraph(
+                        `Estado: ${getStatus(student.status)}`
+                    )
+                );
+
+                children.push(
+                    new Paragraph('')
+                );
+
+            });
+
+            const document = new Document({
+                sections: [{
+                    properties: {},
+                    children: children
+                }]
+            });
+
+            const blob = await Packer.toBlob(document);
+
+            downloadBlob(
+                blob,
+                'Informe_Academico_UniConnect.docx'
+            );
+
+            setReportMessage(
+                'Informe Word generado correctamente.'
+            );
+
+        } catch (error) {
+
+            console.error('Error al generar Word:', error);
+
+            setReportMessage(
+                'Ocurrió un error al generar el documento Word.',
+                true
+            );
+        }
+    }
+
+    // GENERAR EXCEL
+    async function generateExcel() {
+
+        if (!currentStudents.length) {
+            setReportMessage(
+                'No hay estudiantes disponibles para generar el reporte.',
+                true
+            );
+            return;
+        }
+
+        if (typeof ExcelJS === 'undefined') {
+            setReportMessage(
+                'No se pudo cargar la librería de Excel. Revisa tu conexión a Internet.',
+                true
+            );
+            return;
+        }
+
+        try {
+
+            setReportMessage('Generando archivo Excel...');
+
+            const data = getReportData();
+
+            const workbook = new ExcelJS.Workbook();
+
+            workbook.creator = 'UniConnect SCZ';
+            workbook.subject = 'Informe académico universitario';
+            workbook.title = 'Reporte académico UniConnect';
+            workbook.created = new Date();
+
+            // HOJA 1: RESUMEN
+            const summarySheet = workbook.addWorksheet('Resumen');
+
+            summarySheet.columns = [
+                { header: 'Indicador', key: 'indicator', width: 35 },
+                { header: 'Cantidad', key: 'quantity', width: 20 }
+            ];
+
+            summarySheet.addRows([
+                {
+                    indicator: 'Total de estudiantes',
+                    quantity: data.total
+                },
+                {
+                    indicator: 'Estudiantes activos',
+                    quantity: data.active
+                },
+                {
+                    indicator: 'Universidades conectadas',
+                    quantity: Object.values(data.totals).filter(value => value > 0).length
+                },
+                {
+                    indicator: 'Promedio académico general',
+                    quantity: Number(data.generalAverage.toFixed(2))
+                },
+                {
+                    indicator: 'UPDS',
+                    quantity: data.totals[1]
+                },
+                {
+                    indicator: 'UNIVALLE',
+                    quantity: data.totals[2]
+                },
+                {
+                    indicator: 'EMI',
+                    quantity: data.totals[3]
+                }
+            ]);
+
+            // HOJA 2: ESTUDIANTES
+            const studentsSheet = workbook.addWorksheet('Estudiantes');
+
+            studentsSheet.columns = [
+                { header: 'Universidad', key: 'university', width: 18 },
+                { header: 'Matrícula', key: 'enrolment', width: 18 },
+                { header: 'Documento', key: 'document', width: 18 },
+                { header: 'Nombre completo', key: 'fullname', width: 32 },
+                { header: 'Carrera', key: 'program', width: 35 },
+                { header: 'Semestre', key: 'semester', width: 15 },
+                { header: 'Gestión académica', key: 'academicYear', width: 20 },
+                { header: 'Promedio', key: 'average', width: 15 },
+                { header: 'Estado', key: 'status', width: 18 }
+            ];
+
+            data.students.forEach(student => {
+
+                studentsSheet.addRow({
+                    university: getUniversity(student.universityId).name,
+                    enrolment: student.enrolment || '',
+                    document: student.document || '',
+                    fullname: student.fullname || '',
+                    program: student.program || '',
+                    semester: student.semester ?? '',
+                    academicYear: student.academicYear ?? '',
+                    average:
+                        student.average !== null &&
+                        student.average !== undefined &&
+                        student.average !== ''
+                            ? Number(student.average)
+                            : '',
+                    status: getStatus(student.status)
+                });
+
+            });
+
+            // HOJA 3: CARRERAS
+            const careersSheet = workbook.addWorksheet('Carreras');
+
+            careersSheet.columns = [
+                { header: 'Universidad', key: 'university', width: 20 },
+                { header: 'Carrera', key: 'program', width: 40 },
+                { header: 'Cantidad de estudiantes', key: 'quantity', width: 25 }
+            ];
+
+            data.careers.forEach(career => {
+
+                careersSheet.addRow({
+                    university: career.university,
+                    program: career.program,
+                    quantity: career.quantity
+                });
+
+            });
+
+            // FORMATO DE LOS ENCABEZADOS
+            [summarySheet, studentsSheet, careersSheet].forEach(sheet => {
+
+                const header = sheet.getRow(1);
+
+                header.font = {
+                    bold: true,
+                    color: { argb: 'FFFFFFFF' },
+                    size: 11
+                };
+
+                header.fill = {
+                    type: 'pattern',
+                    pattern: 'solid',
+                    fgColor: { argb: 'FF388568' }
+                };
+
+                header.alignment = {
+                    vertical: 'middle',
+                    horizontal: 'center'
+                };
+
+                header.height = 25;
+
+                sheet.views = [
+                    { state: 'frozen', ySplit: 1 }
+                ];
+
+                sheet.autoFilter = {
+                    from: {
+                        row: 1,
+                        column: 1
+                    },
+                    to: {
+                        row: 1,
+                        column: sheet.columnCount
+                    }
+                };
+
+            });
+
+            // FORMATO DE FILAS
+            [summarySheet, studentsSheet, careersSheet].forEach(sheet => {
+
+                for (let rowNumber = 2; rowNumber <= sheet.rowCount; rowNumber++) {
+
+                    const row = sheet.getRow(rowNumber);
+
+                    row.alignment = {
+                        vertical: 'middle'
+                    };
+
+                    if (rowNumber % 2 === 0) {
+                        row.fill = {
+                            type: 'pattern',
+                            pattern: 'solid',
+                            fgColor: { argb: 'FFF2F7F4' }
+                        };
+                    }
+
+                }
+
+            });
+
+            const buffer = await workbook.xlsx.writeBuffer();
+
+            const blob = new Blob(
+                [buffer],
+                {
+                    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                }
+            );
+
+            downloadBlob(
+                blob,
+                'Reporte_Academico_UniConnect.xlsx'
+            );
+
+            setReportMessage(
+                'Reporte Excel generado correctamente.'
+            );
+
+        } catch (error) {
+
+            console.error('Error al generar Excel:', error);
+
+            setReportMessage(
+                'Ocurrió un error al generar el archivo Excel.',
+                true
+            );
+        }
+    }
+
+    // BOTONES DE INFORMES
+    document.getElementById('btnWord').addEventListener(
+        'click',
+        generateWord
+    );
+
+    document.getElementById('btnExcel').addEventListener(
+        'click',
+        generateExcel
+    );
+
+    // ==========================================
+    // CARGAR DATOS DEL ADAPTER
+    // ==========================================
+
+    async function loadDashboard() {
+
+        try {
+
+            const response = await fetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error('No se pudo consultar el Adapter.');
+            }
+
+            const students = await response.json();
+
+            if (!Array.isArray(students)) {
+                throw new Error('La API no devolvió una lista de estudiantes.');
+            }
+
+            // Guardar los datos para los informes.
+            currentStudents = students;
+
+            const total = students.length;
+
+            const active = students.filter(student =>
+                String(student.status).toUpperCase() === 'ACTIVE'
+            ).length;
+
+            const connected = new Set(
+                students
+                    .map(student => Number(student.universityId))
+                    .filter(id => universities[id])
+            ).size;
+
+            const averages = students
+                .filter(student =>
+                    student.average !== null &&
+                    student.average !== undefined &&
+                    student.average !== '' &&
+                    Number.isFinite(Number(student.average))
+                )
+                .map(student => Number(student.average));
+
+            const generalAverage = averages.length
+                ? averages.reduce((sum, value) => sum + value, 0) / averages.length
+                : 0;
+
+            document.getElementById('totalStudents').textContent = total;
+
+            document.getElementById('activeStudents').textContent = active;
+
+            document.getElementById('connectedUniversities').textContent =
+                connected;
+
+            document.getElementById('generalAverage').textContent =
+                generalAverage.toFixed(2);
+
+            document.getElementById('countUPDS').textContent =
+                students.filter(s => Number(s.universityId) === 1).length;
+
+            document.getElementById('countUNIVALLE').textContent =
+                students.filter(s => Number(s.universityId) === 2).length;
+
+            document.getElementById('countEMI').textContent =
+                students.filter(s => Number(s.universityId) === 3).length;
+
+            renderTopStudents(students);
+            renderCharts(students);
+
+            document.getElementById('connectionMessage').textContent =
+                'Conectado correctamente con el Adapter. Datos actualizados.';
+
+        } catch (error) {
+
+            console.error('Error al cargar el Dashboard:', error);
+
+            currentStudents = [];
+
+            showError(
+                'No se pudieron cargar los datos. Verifica que la API central esté funcionando en el puerto 3000.'
+            );
+        }
+    }
+
+    loadDashboard();
+
+});
+</script>
+
+</body>
+</html>

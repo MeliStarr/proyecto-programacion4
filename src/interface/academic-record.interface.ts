@@ -7,5 +7,5 @@ export interface AcademicRecord {
     semester: number | null;
     academicYear: number | null;
     average: number;
-    status: 'ACTIVE' | 'INACTIVE' | 'GRADUATED';//el ultimo hay q quitar
+    status: 'ACTIVE' | 'INACTIVE' | 'GRADUATED';
 }

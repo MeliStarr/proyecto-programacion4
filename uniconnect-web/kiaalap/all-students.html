@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="./native-ui/prefs.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UniConnect SCZ - Sistema centralizado de estudiantes">
+    <meta name="keywords" content="UniConnect, estudiantes, universidades">
+    <meta name="author" content="UniConnect SCZ">
+
+    <title>Estudiantes - UniConnect SCZ</title>
+
+    <link rel="icon" type="image/x-icon" href="./assets/favicon-9EIT7vLh.ico">
+
+    <link rel="stylesheet" href="./native-ui/base.css">
+    <link rel="stylesheet" href="./native-ui/template.css">
+
+    <script src="./native-ui/labels.js" defer></script>
+    <script src="./native-ui/page.js" defer></script>
+
+    <script type="module" crossorigin src="./assets/rolldown-runtime-BLXQ4ufn.js"></script>
+    <script type="module" crossorigin src="./assets/main-CjDfu058.js"></script>
+    <script type="module" crossorigin src="./assets/directory-D1Sihhp-.js"></script>
+
+    <link rel="stylesheet" crossorigin href="./assets/main-BDBGOxQo.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-uFUEv0V8.css">
+
+    <style>
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .university-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 105px;
+            height: 30px;
+            padding: 0;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        .university-a {
+            background-color: #3575b9;
+            color: #ffffff;
+        }
+
+        .university-b {
+            background-color: #388568;
+            color: #ffffff;
+        }
+
+        .university-c {
+            background-color: #b58b24;
+            color: #ffffff;
+        }
+
+        #statusMessage {
+            display: none;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+        }
+
+        #statusMessage.success {
+            display: block;
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        #statusMessage.error {
+            display: block;
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        #statusMessage.loading {
+            display: block;
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        #studentsTableBody td {
+            vertical-align: middle;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="visually-hidden-focusable">
+        Saltar al contenido
+    </a>
+
+    <!-- ELEMENTOS DE KIAALAP -->
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <h5>
+                    <i class="bi bi-mortarboard-fill"></i>
+                    UniConnect SCZ
+                </h5>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Cerrar menú">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+
+       
+<nav class="sidebar-nav" aria-label="Navegación principal">
+
+    <div class="menu-section">
+        <div class="menu-section-title">Principal</div>
+
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="index-1.html">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="menu-section">
+        <div class="menu-section-title">Académico</div>
+
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link active" href="all-students.html">
+                    <i class="bi bi-people"></i>
+                    <span>Estudiantes</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</nav>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-wrapper" id="mainWrapper">
+
+        <header class="navbar top-navbar">
+
+            <div class="container-fluid d-flex align-items-center h-100">
+
+                <button type="button"
+                        class="hamburger-menu"
+                        id="sidebarToggle"
+                        aria-label="Abrir menú"
+                        aria-controls="sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <nav aria-label="Navegación" class="d-none d-lg-block ms-3">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item">UniConnect</li>
+                        <li class="breadcrumb-item active">Estudiantes</li>
+                    </ol>
+                </nav>
+
+                <div class="navbar-brand d-lg-none fw-bold me-auto">
+                    UniConnect SCZ
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted">
+                        <i class="bi bi-mortarboard-fill me-1"></i>
+                        Sistema universitario
+                    </span>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="dashboard-content" id="main-content">
+
+            <div class="container-fluid">
+
+                <!-- ENCABEZADO -->
+                <div class="dashboard-row">
+                    <div class="dashboard-grid grid-cols-1">
+                        <div class="dashboard-card">
+
+                            <div class="dashboard-card-header">
+                                <h4 class="dashboard-card-title mb-0">
+                                    Panel administrativo
+                                </h4>
+                            </div>
+
+                            <div class="dashboard-card-body">
+                                <p class="mb-0">
+                                    Sistema centralizado de consulta de estudiantes de las universidades UPDS, UNIVALLE Y EMI.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESTADÍSTICAS -->
+                <div class="dashboard-row mt-3">
+                    <div class="dashboard-grid grid-cols-4">
+
+                        <div class="dashboard-card h-100">
+                            <div class="dashboard-card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-muted mb-2">Total estudiantes</p>
+                                        <h3 class="stat-number mb-0" id="totalStudents">0</h3>
+                                    </div>
+                                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card h-100">
+                            <div class="dashboard-card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-muted mb-2">Universidad UPDS</p>
+                                        <h3 class="stat-number mb-0" id="universityA">0</h3>
+                                    </div>
+                                    <i class="bi bi-building fs-1 text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card h-100">
+                            <div class="dashboard-card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-muted mb-2">Universidad UNIVALLE</p>
+                                        <h3 class="stat-number mb-0" id="universityB">0</h3>
+                                    </div>
+                                    <i class="bi bi-building fs-1 text-success"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card h-100">
+                            <div class="dashboard-card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-muted mb-2">Universidad EMI</p>
+                                        <h3 class="stat-number mb-0" id="universityC">0</h3>
+                                    </div>
+                                    <i class="bi bi-building fs-1 text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- LISTADO DE ESTUDIANTES -->
+                <div class="dashboard-row mt-3" id="universities">
+
+                    <div class="dashboard-grid grid-cols-1">
+
+                        <div class="dashboard-card">
+
+                            <div class="dashboard-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                                <h4 class="dashboard-card-title mb-0">
+                                    <i class="bi bi-people me-2"></i>
+                                    Estudiantes centralizados
+                                </h4>
+
+                                <button type="button"
+                                        class="btn btn-primary"
+                                        id="refreshButton">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>
+                                    Actualizar datos
+                                </button>
+
+                            </div>
+
+                            <div class="dashboard-card-body">
+
+                                <div id="statusMessage" role="status" aria-live="polite"></div>
+
+                                <!-- BUSCADOR Y FILTROS -->
+                                <div class="row gx-3 gy-2 mb-3">
+
+                                    <div class="col-md-8">
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-search"></i>
+                                            </span>
+
+                                            <input type="text"
+                                                   class="form-control"
+                                                   id="searchInput"
+                                                   placeholder="Buscar estudiantes...">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="universityFilter">
+                                            <option value="all">Todas las universidades</option>
+                                            <option value="1">Universidad UPDS</option>
+                                            <option value="2">Universidad UNIVALLE</option>
+                                            <option value="3">Universidad EMI</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                                <!-- TABLA -->
+                                <div class="table-responsive">
+
+                                    <table class="table table-hover">
+
+                                        <thead>
+                                            <tr>
+                                                <th>Universidad</th>
+                                                <th>Matrícula</th>
+                                                <th>Documento</th>
+                                                <th>Nombre completo</th>
+                                                <th>Carrera</th>
+                                                <th>Semestre</th>
+                                                <th>Promedio</th>
+                                                <th>Estado</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody id="studentsTableBody">
+                                            <tr>
+                                                <td colspan="8" class="empty-message">
+                                                    Cargando estudiantes...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="dashboard-footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0">
+                            &copy; 2026 UniConnect SCZ. Todos los derechos reservados.
+                        </p>
+                    </div>
+
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">
+                            Sistema integrado de universidades
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- CONEXION CON EL ADAPTER -->
+    <script>
+        const API_URL = 'http://localhost:3000/universities/academic-records';
+
+        let students = [];
+
+        const tableBody = document.getElementById('studentsTableBody');
+        const searchInput = document.getElementById('searchInput');
+        const universityFilter = document.getElementById('universityFilter');
+        const refreshButton = document.getElementById('refreshButton');
+        const statusMessage = document.getElementById('statusMessage');
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[character]);
+        }
+
+        function getUniversity(id) {
+        const universities = {
+            1: { name: 'UPDS', className: 'university-a' },
+            2: { name: 'UNIVALLE', className: 'university-b' },
+            3: { name: 'EMI', className: 'university-c' }
+        };
+
+        return universities[id] || {
+            name: 'Desconocida',
+            className: ''
+        };
+    }
+
+        function getStatus(status) {
+            const states = {
+                ACTIVE: { name: 'Activo', className: 'bg-success' },
+                INACTIVE: { name: 'Inactivo', className: 'bg-secondary' },
+                GRADUATED: { name: 'Graduado', className: 'bg-primary' }
+            };
+
+            return states[String(status || '').toUpperCase()] || {
+                name: status || 'Sin estado',
+                className: 'bg-secondary'
+            };
+        }
+
+        function showMessage(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = type;
+        }
+
+        function updateStatistics() {
+            document.getElementById('totalStudents').textContent = students.length;
+
+            document.getElementById('universityA').textContent =
+                students.filter(s => Number(s.universityId) === 1).length;
+
+            document.getElementById('universityB').textContent =
+                students.filter(s => Number(s.universityId) === 2).length;
+
+            document.getElementById('universityC').textContent =
+                students.filter(s => Number(s.universityId) === 3).length;
+        }
+
+        function renderStudents() {
+            const search = searchInput.value.toLowerCase().trim();
+            const university = universityFilter.value;
+
+            const filtered = students.filter(student => {
+                const matchesUniversity =
+                    university === 'all' ||
+                    String(student.universityId) === university;
+
+                const text = [
+                    student.fullname,
+                    student.enrolment,
+                    student.document,
+                    student.program
+                ].join(' ').toLowerCase();
+
+                return matchesUniversity && text.includes(search);
+            });
+
+            if (filtered.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            No se encontraron estudiantes.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = filtered.map(student => {
+                const university = getUniversity(student.universityId);
+                const status = getStatus(student.status);
+
+                return `
+                    <tr>
+                        <td>
+                            <span class="university-label ${university.className}">
+                                ${escapeHTML(university.name)}
+                            </span>
+                        </td>
+                        <td>${escapeHTML(student.enrolment || '—')}</td>
+                        <td>${escapeHTML(student.document || '—')}</td>
+                        <td>${escapeHTML(student.fullname || '—')}</td>
+                        <td>${escapeHTML(student.program || '—')}</td>
+                        <td>${escapeHTML(student.semester ?? '—')}</td>
+                        <td>${escapeHTML(student.average ?? '—')}</td>
+                        <td>
+                            <span class="badge ${status.className}">
+                                ${escapeHTML(status.name)}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function loadStudents() {
+            refreshButton.disabled = true;
+
+            showMessage(
+                'Consultando estudiantes de las universidades...',
+                'loading'
+            );
+
+            try {
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error('Error HTTP: ' + response.status);
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error('Formato de respuesta incorrecto.');
+                }
+
+                students = data;
+
+                updateStatistics();
+                renderStudents();
+
+                showMessage(
+                    'Datos cargados correctamente desde UniConnect.',
+                    'success'
+                );
+
+            } catch (error) {
+                console.error(error);
+
+                students = [];
+                updateStatistics();
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            No se pudieron cargar los estudiantes.
+                        </td>
+                    </tr>
+                `;
+
+                showMessage(
+                    'Error de conexión. Verifica que la API de UniConnect esté iniciada.',
+                    'error'
+                );
+
+            } finally {
+                refreshButton.disabled = false;
+            }
+        }
+
+        searchInput.addEventListener('input', renderStudents);
+        universityFilter.addEventListener('change', renderStudents);
+        refreshButton.addEventListener('click', loadStudents);
+
+        loadStudents();
+    </script>
+
+</body>
+</html>

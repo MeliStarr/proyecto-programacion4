@@ -11,3 +11,7 @@ vendor/
 coverage/
 .respaldo/
 respaldo-laravel/
+# Respaldos y archivos generados
+uniconnect-web/kiaalap-respaldo/
+**/bin/
+**/obj/

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="./native-ui/prefs.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Carreras universitarias de UPDS, UNIVALLE y EMI">
+    <meta name="author" content="UniConnect">
+
+    <title>Carreras universitarias - UniConnect</title>
+
+    <link rel="icon" type="image/x-icon" href="./assets/favicon-9EIT7vLh.ico">
+
+    <link rel="stylesheet" href="./native-ui/base.css">
+    <link rel="stylesheet" href="./native-ui/template.css">
+
+    <script src="./native-ui/labels.js" defer></script>
+    <script src="./native-ui/page.js" defer></script>
+
+    <script type="module" crossorigin src="./assets/rolldown-runtime-BLXQ4ufn.js"></script>
+    <script type="module" crossorigin src="./assets/main-CjDfu058.js"></script>
+    <script type="module" crossorigin src="./assets/directory-D1Sihhp-.js"></script>
+
+    <link rel="stylesheet" crossorigin href="./assets/main-BDBGOxQo.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-uFUEv0V8.css">
+
+    <style>
+        .careers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .career-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px #00000012;
+            transition: transform .2s, box-shadow .2s;
+            height: 100%;
+        }
+
+        .career-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px #00000015;
+        }
+
+        .career-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            background: #e5e7eb;
+        }
+
+        .career-body {
+            padding: 20px;
+        }
+
+        .career-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+            min-height: 42px;
+        }
+
+        .career-university {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .career-count {
+            border-top: 1px solid #eee;
+            padding-top: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .university-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 5px;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+
+        .career-loading {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: #777;
+        }
+
+        .career-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .career-stats {
+            min-height: 125px;
+        }
+
+        @media (max-width: 1100px) {
+            .careers-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .careers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="visually-hidden-focusable">
+        Saltar al contenido principal
+    </a>
+
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <h5>
+                    <i class="bi bi-mortarboard-fill"></i>
+                    UniConnect
+                </h5>
+
+                <button type="button" class="sidebar-close"
+                    id="sidebarClose" aria-label="Cerrar menú">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+
+            <div class="menu-section">
+                <div class="menu-section-title">Principal</div>
+
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index-1.html">
+                            <i class="bi bi-speedometer2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="all-students.html">
+                            <i class="bi bi-people"></i>
+                            <span>Estudiantes</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Académico</div>
+
+                <ul class="nav flex-column">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="careers.html">
+                            <i class="bi bi-book"></i>
+                            <span>Carreras</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- HEADER -->
+        <header class="navbar top-navbar">
+
+            <div class="container-fluid d-flex align-items-center h-100">
+
+                <button type="button"
+                    class="hamburger-menu"
+                    id="sidebarToggle"
+                    aria-label="Abrir menú">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <nav aria-label="Ruta de navegación"
+                    class="d-none d-lg-block ms-3">
+
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item">
+                            <a href="index-1.html">Inicio</a>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            Carreras
+                        </li>
+                    </ol>
+                </nav>
+
+                <div class="navbar-brand d-lg-none fw-bold me-auto">
+                    UniConnect
+                </div>
+
+                <div class="flex-grow-1 d-none d-lg-block"></div>
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <!-- BUSCADOR DEL SISTEMA -->
+                    <div class="search-container">
+                        <button type="button"
+                            class="btn btn-light btn-icon"
+                            id="searchToggle"
+                            aria-label="Buscar">
+                            <i class="bi bi-search"></i>
+                        </button>
+
+                        <div class="search-form"
+                            id="searchForm"
+                            role="search">
+
+                            <i class="bi bi-search search-icon"></i>
+
+                            <input type="text"
+                                class="form-control"
+                                id="searchInput"
+                                placeholder="Buscar..."
+                                autocomplete="off"
+                                aria-controls="searchResults">
+
+                            <button type="button"
+                                class="close-search"
+                                id="closeSearch"
+                                aria-label="Cerrar búsqueda">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+
+                            <ul id="searchResults"
+                                class="dropdown-menu w-100 mt-2">
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- USUARIO -->
+                    <div class="dropdown">
+                        <button type="button"
+                            class="btn btn-light d-flex align-items-center"
+                            data-bs-toggle="dropdown">
+
+                            <span class="user-avatar me-2">UC</span>
+
+                            <span class="d-none d-md-inline">
+                                Administrador
+                            </span>
+
+                            <i class="bi bi-chevron-down ms-1"></i>
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="index-1.html">
+                                    <i class="bi bi-house me-2"></i>
+                                    Inicio
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="dashboard-content" id="main-content">
+
+            <div class="container-fluid">
+
+                <!-- TITULO -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <h1 class="h3 font-bold mb-1">
+                                Carreras universitarias
+                            </h1>
+
+                            <p class="text-muted">
+                                Carreras disponibles en UPDS, UNIVALLE y EMI.
+                            </p>
+                        </div>
+
+                        <div>
+                            <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="loadCareers()">
+
+                                <i class="bi bi-arrow-clockwise me-2"></i>
+                                Actualizar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ESTADISTICAS -->
+                <div class="dashboard-grid grid-cols-3 mb-3">
+
+                    <div class="stats-card career-stats">
+                        <div class="stats-card-label">
+                            Total de carreras
+                        </div>
+
+                        <div class="stats-card-value" id="totalCareers">
+                            0
+                        </div>
+
+                        <span class="stats-card-change positive">
+                            Carreras registradas
+                        </span>
+                    </div>
+
+                    <div class="stats-card career-stats">
+                        <div class="stats-card-label">
+                            Total de estudiantes
+                        </div>
+
+                        <div class="stats-card-value" id="totalStudents">
+                            0
+                        </div>
+
+                        <span class="stats-card-change positive">
+                            Registros consultados
+                        </span>
+                    </div>
+
+                    <div class="stats-card career-stats">
+                        <div class="stats-card-label">
+                            Universidades
+                        </div>
+
+                        <div class="stats-card-value">
+                            3
+                        </div>
+
+                        <span class="stats-card-change positive">
+                            UPDS, UNIVALLE y EMI
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- FILTROS -->
+                <div class="dashboard-card mb-3">
+
+                    <div class="dashboard-card-header">
+                        <h5 class="dashboard-card-title">
+                            Buscar carreras
+                        </h5>
+                    </div>
+
+                    <div class="dashboard-card-body">
+
+                        <div class="dashboard-grid grid-cols-2">
+
+                            <div>
+                                <label for="universityFilter"
+                                    class="form-label small">
+                                    Universidad
+                                </label>
+
+                                <select class="form-select"
+                                    id="universityFilter">
+
+                                    <option value="all">
+                                        Todas las universidades
+                                    </option>
+
+                                    <option value="1">UPDS</option>
+                                    <option value="2">UNIVALLE</option>
+                                    <option value="3">EMI</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="searchCareer"
+                                    class="form-label small">
+                                    Nombre de carrera
+                                </label>
+
+                                <input type="text"
+                                    class="form-control"
+                                    id="searchCareer"
+                                    placeholder="Buscar carrera...">
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TARJETAS DE CARRERAS -->
+                <div class="mb-3">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="mb-0">
+                            Carreras disponibles
+                        </h5>
+
+                        <span class="text-muted small" id="careerResults">
+                            Cargando...
+                        </span>
+
+                    </div>
+
+                    <div class="careers-grid" id="careersContainer">
+
+                        <div class="career-loading">
+                            <i class="bi bi-arrow-repeat"></i>
+                            Cargando carreras...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <div class="container-fluid">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <p class="mb-0">
+                            &copy; 2026 UniConnect.
+                            Todos los derechos reservados.
+                        </p>
+                    </div>
+
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">
+                            Sistema académico universitario
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT DE CARRERAS -->
+    <script>
+
+        const API_URL =
+            'http://localhost:3000/universities/academic-records';
+
+        const universities = {
+            1: {
+                name: 'UPDS',
+                color: '#3575b9'
+            },
+            2: {
+                name: 'UNIVALLE',
+                color: '#388568'
+            },
+            3: {
+                name: 'EMI',
+                color: '#b58b24'
+            }
+        };
+
+        let careers = [];
+
+        // Se usan imágenes de Unsplash Source mediante URLs directas.
+    function getCareerImage(program) {
+
+        const name = program.toLowerCase();
+
+        // Ingeniería de Redes
+        if (name.includes('redes')) {
+            return 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&h=400&fit=crop';
+        }
+
+        // Ingeniería de Sistemas y Software
+        if (
+            name.includes('sistema') ||
+            name.includes('software') ||
+            name.includes('computer')
+        ) {
+            return 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&h=400&fit=crop';
+        }
+
+            // Ciencia de la Computación
+        if (
+            name.includes('computacion') ||
+            name.includes('computación') ||
+            name.includes('computacao') ||
+            name.includes('computação')
+        ) {
+            return 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700&h=400&fit=crop';
+        }
+
+        // Medicina
+        if (
+            name.includes('medicina') ||
+            name.includes('medical')
+        ) {
+            return 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&h=400&fit=crop';
+        }
+
+        // Psicología
+        if (
+            name.includes('psicologia') ||
+            name.includes('psicología')
+        ) {
+            return 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&h=400&fit=crop';
+        }
+
+        // Finanzas
+        if (name.includes('finanzas')) {
+            return 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&h=400&fit=crop';
+        }
+
+        // Educación Física: deporte y vida sana, no natación
+        if (
+            name.includes('educacion fisica') ||
+            name.includes('educación física')
+        ) {
+            return 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&h=400&fit=crop';
+        }
+
+        return 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&h=400&fit=crop';
+        }
+
+        // Evitar que los datos recibidos se interpreten como HTML.
+        function escapeHTML(value) {
+
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[char]);
+
+        }
+
+        // Obtener carreras desde el Adapter central.
+        async function loadCareers() {
+
+            const container =
+                document.getElementById('careersContainer');
+
+            container.innerHTML = `
+                <div class="career-loading">
+                    <i class="bi bi-arrow-repeat"></i>
+                    Cargando carreras...
+                </div>
+            `;
+
+            try {
+
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error('Error al consultar la API central');
+                }
+
+                const students = await response.json();
+
+                if (!Array.isArray(students)) {
+                    throw new Error('La respuesta de la API no es una lista');
+                }
+
+                const grouped = new Map();
+
+                students.forEach(student => {
+
+                    const program =
+                        String(student.program ?? '').trim();
+
+                    const universityId =
+                        Number(student.universityId);
+
+                    // Ignorar registros sin carrera o universidad reconocida.
+                    if (
+                        !program ||
+                        !universities[universityId]
+                    ) {
+                        return;
+                    }
+
+                    // Cada carrera se separa por universidad.
+                    const key =
+                        `${universityId}-${program.toLowerCase()}`;
+
+                    if (!grouped.has(key)) {
+
+                        grouped.set(key, {
+                            program: program,
+                            universityId: universityId,
+                            count: 0
+                        });
+
+                    }
+
+                    grouped.get(key).count++;
+
+                });
+
+                careers = Array.from(grouped.values());
+
+                // Actualizar estadísticas.
+                document.getElementById('totalCareers').textContent =
+                    careers.length;
+
+                document.getElementById('totalStudents').textContent =
+                    students.length;
+
+                renderCareers();
+
+            } catch (error) {
+
+                console.error('Error cargando carreras:', error);
+
+                container.innerHTML = `
+                    <div class="career-empty">
+                        <i class="bi bi-exclamation-circle text-danger"
+                           style="font-size:30px;"></i>
+
+                        <h5 class="mt-3">
+                            No se pudieron cargar las carreras
+                        </h5>
+
+                        <p class="text-muted">
+                            Verifica que la API central esté funcionando
+                            en http://localhost:3000.
+                        </p>
+
+                        <button class="btn btn-primary"
+                            onclick="loadCareers()">
+                            Reintentar
+                        </button>
+                    </div>
+                `;
+
+                document.getElementById('totalCareers').textContent = '0';
+                document.getElementById('totalStudents').textContent = '0';
+                document.getElementById('careerResults').textContent = 'Sin datos';
+
+            }
+
+        }
+
+        // Dibujar las tarjetas de carreras.
+        function renderCareers() {
+
+            const container =
+                document.getElementById('careersContainer');
+
+            const search =
+                document.getElementById('searchCareer')
+                    .value.toLowerCase().trim();
+
+            const universityFilter =
+                document.getElementById('universityFilter').value;
+
+            const filtered = careers.filter(career => {
+
+                const matchesName =
+                    career.program.toLowerCase().includes(search);
+
+                const matchesUniversity =
+                    universityFilter === 'all' ||
+                    String(career.universityId) === universityFilter;
+
+                return matchesName && matchesUniversity;
+
+            });
+
+            document.getElementById('careerResults').textContent =
+                `${filtered.length} carreras encontradas`;
+
+            if (filtered.length === 0) {
+
+                container.innerHTML = `
+                    <div class="career-empty">
+                        <i class="bi bi-search"
+                           style="font-size:30px;"></i>
+
+                        <h5 class="mt-3">
+                            No se encontraron carreras
+                        </h5>
+
+                        <p class="text-muted">
+                            No hay carreras que coincidan con tu búsqueda.
+                        </p>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            container.innerHTML = filtered.map(career => {
+
+                const university =
+                    universities[career.universityId];
+
+                const image =
+                    getCareerImage(career.program);
+
+                return `
+
+                    <article class="career-card">
+
+                        <img
+                            src="${image}"
+                            alt="${escapeHTML(career.program)}"
+                            class="career-image"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='https://placehold.co/700x400?text=Carrera+Universitaria';"
+                        >
+
+                        <div class="career-body">
+
+                            <h3 class="career-name">
+                                ${escapeHTML(career.program)}
+                            </h3>
+
+                            <div class="career-university">
+
+                                <span class="university-tag"
+                                    style="background:${university.color};">
+                                    ${university.name}
+                                </span>
+
+                            </div>
+
+                            <div class="career-count">
+
+                                <span>
+                                    <i class="bi bi-people me-1"></i>
+                                    Estudiantes inscritos
+                                </span>
+
+                                <strong>
+                                    ${career.count}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                `;
+
+            }).join('');
+
+        }
+
+        // Filtro de búsqueda.
+        document.getElementById('searchCareer')
+            .addEventListener('input', renderCareers);
+
+        // Filtro de universidad.
+        document.getElementById('universityFilter')
+            .addEventListener('change', renderCareers);
+
+        // Cargar datos al abrir la página.
+        document.addEventListener('DOMContentLoaded', loadCareers);
+
+    </script>
+
+</body>
+</html>
