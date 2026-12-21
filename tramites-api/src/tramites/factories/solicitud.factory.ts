@@ -1,5 +1,4 @@
 import{Solicitud} from '../interfaces/solicitud.interface';//importar la interfaz de solicitud
-import { TipoTramite } from '../types/tipo-tramite.type';//los tipos de tramites
 
 export abstract class SolicitudFactory {
   abstract crearSolicitud(
