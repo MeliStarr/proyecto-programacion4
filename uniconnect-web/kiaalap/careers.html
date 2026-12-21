@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="./native-ui/base.css">
     <link rel="stylesheet" href="./native-ui/template.css">
 
-    <script src="./native-ui/labels.js" defer></script>
     <script src="./native-ui/page.js" defer></script>
 
     <script type="module" crossorigin src="./assets/rolldown-runtime-BLXQ4ufn.js"></script>
@@ -145,13 +144,13 @@
                 </h5>
 
                 <button type="button" class="sidebar-close"
-                    id="sidebarClose" aria-label="Cerrar menú">
+                    id="sidebarClose" aria-label="Cerrar menÃº">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
         </div>
 
-        <nav class="sidebar-nav" aria-label="Navegación principal">
+        <nav class="sidebar-nav" aria-label="NavegaciÃ³n principal">
 
             <div class="menu-section">
                 <div class="menu-section-title">Principal</div>
@@ -174,7 +173,7 @@
             </div>
 
             <div class="menu-section">
-                <div class="menu-section-title">Académico</div>
+                <div class="menu-section-title">AcadÃ©mico</div>
 
                 <ul class="nav flex-column">
 
@@ -202,11 +201,11 @@
                 <button type="button"
                     class="hamburger-menu"
                     id="sidebarToggle"
-                    aria-label="Abrir menú">
+                    aria-label="Abrir menÃº">
                     <i class="bi bi-list"></i>
                 </button>
 
-                <nav aria-label="Ruta de navegación"
+                <nav aria-label="Ruta de navegaciÃ³n"
                     class="d-none d-lg-block ms-3">
 
                     <ol class="breadcrumb mb-0">
@@ -252,7 +251,7 @@
                             <button type="button"
                                 class="close-search"
                                 id="closeSearch"
-                                aria-label="Cerrar búsqueda">
+                                aria-label="Cerrar bÃºsqueda">
                                 <i class="bi bi-x-lg"></i>
                             </button>
 
@@ -465,7 +464,7 @@
 
                     <div class="col-md-6 text-md-end">
                         <p class="mb-0">
-                            Sistema académico universitario
+                            Sistema acadÃ©mico universitario
                         </p>
                     </div>
 
@@ -498,17 +497,17 @@
 
         let careers = [];
 
-        // Se usan imágenes de Unsplash Source mediante URLs directas.
+        // Se usan imÃ¡genes de Unsplash Source mediante URLs directas.
     function getCareerImage(program) {
 
         const name = program.toLowerCase();
 
-        // Ingeniería de Redes
+        // IngenierÃ­a de Redes
         if (name.includes('redes')) {
             return 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&h=400&fit=crop';
         }
 
-        // Ingeniería de Sistemas y Software
+        // IngenierÃ­a de Sistemas y Software
         if (
             name.includes('sistema') ||
             name.includes('software') ||
@@ -517,12 +516,12 @@
             return 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&h=400&fit=crop';
         }
 
-            // Ciencia de la Computación
+            // Ciencia de la ComputaciÃ³n
         if (
             name.includes('computacion') ||
-            name.includes('computación') ||
+            name.includes('computaciÃ³n') ||
             name.includes('computacao') ||
-            name.includes('computação')
+            name.includes('computaÃ§Ã£o')
         ) {
             return 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700&h=400&fit=crop';
         }
@@ -535,10 +534,10 @@
             return 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&h=400&fit=crop';
         }
 
-        // Psicología
+        // PsicologÃ­a
         if (
             name.includes('psicologia') ||
-            name.includes('psicología')
+            name.includes('psicologÃ­a')
         ) {
             return 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&h=400&fit=crop';
         }
@@ -548,10 +547,10 @@
             return 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&h=400&fit=crop';
         }
 
-        // Educación Física: deporte y vida sana, no natación
+        // EducaciÃ³n FÃ­sica: deporte y vida sana, no nataciÃ³n
         if (
             name.includes('educacion fisica') ||
-            name.includes('educación física')
+            name.includes('educaciÃ³n fÃ­sica')
         ) {
             return 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&h=400&fit=crop';
         }
@@ -637,7 +636,7 @@
 
                 careers = Array.from(grouped.values());
 
-                // Actualizar estadísticas.
+                // Actualizar estadÃ­sticas.
                 document.getElementById('totalCareers').textContent =
                     careers.length;
 
@@ -660,7 +659,7 @@
                         </h5>
 
                         <p class="text-muted">
-                            Verifica que la API central esté funcionando
+                            Verifica que la API central estÃ© funcionando
                             en http://localhost:3000.
                         </p>
 
@@ -720,7 +719,7 @@
                         </h5>
 
                         <p class="text-muted">
-                            No hay carreras que coincidan con tu búsqueda.
+                            No hay carreras que coincidan con tu bÃºsqueda.
                         </p>
                     </div>
                 `;
@@ -787,7 +786,7 @@
 
         }
 
-        // Filtro de búsqueda.
+        // Filtro de bÃºsqueda.
         document.getElementById('searchCareer')
             .addEventListener('input', renderCareers);
 
@@ -795,7 +794,7 @@
         document.getElementById('universityFilter')
             .addEventListener('change', renderCareers);
 
-        // Cargar datos al abrir la página.
+        // Cargar datos al abrir la pÃ¡gina.
         document.addEventListener('DOMContentLoaded', loadCareers);
 
     </script>

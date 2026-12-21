@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="./native-ui/base.css">
     <link rel="stylesheet" href="./native-ui/template.css">
 
-    <script src="./native-ui/labels.js" defer></script>
     <script src="./native-ui/page.js" defer></script>
 
     <script type="module" crossorigin src="./assets/rolldown-runtime-BLXQ4ufn.js"></script>
@@ -119,14 +118,14 @@
                 <button type="button"
                         class="sidebar-close"
                         id="sidebarClose"
-                        aria-label="Cerrar menú">
+                        aria-label="Cerrar menÃº">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
         </div>
 
        
-<nav class="sidebar-nav" aria-label="Navegación principal">
+<nav class="sidebar-nav" aria-label="NavegaciÃ³n principal">
 
     <div class="menu-section">
         <div class="menu-section-title">Principal</div>
@@ -142,7 +141,7 @@
     </div>
 
     <div class="menu-section">
-        <div class="menu-section-title">Académico</div>
+        <div class="menu-section-title">AcadÃ©mico</div>
 
         <ul class="nav flex-column">
             <li class="nav-item">
@@ -168,12 +167,12 @@
                 <button type="button"
                         class="hamburger-menu"
                         id="sidebarToggle"
-                        aria-label="Abrir menú"
+                        aria-label="Abrir menÃº"
                         aria-controls="sidebar">
                     <i class="bi bi-list"></i>
                 </button>
 
-                <nav aria-label="Navegación" class="d-none d-lg-block ms-3">
+                <nav aria-label="NavegaciÃ³n" class="d-none d-lg-block ms-3">
                     <ol class="breadcrumb mb-0">
                         <li class="breadcrumb-item">UniConnect</li>
                         <li class="breadcrumb-item active">Estudiantes</li>
@@ -222,7 +221,7 @@
                     </div>
                 </div>
 
-                <!-- ESTADÍSTICAS -->
+                <!-- ESTADÃSTICAS -->
                 <div class="dashboard-row mt-3">
                     <div class="dashboard-grid grid-cols-4">
 
@@ -339,7 +338,7 @@
                                         <thead>
                                             <tr>
                                                 <th>Universidad</th>
-                                                <th>Matrícula</th>
+                                                <th>MatrÃ­cula</th>
                                                 <th>Documento</th>
                                                 <th>Nombre completo</th>
                                                 <th>Carrera</th>
@@ -496,12 +495,12 @@
                                 ${escapeHTML(university.name)}
                             </span>
                         </td>
-                        <td>${escapeHTML(student.enrolment || '—')}</td>
-                        <td>${escapeHTML(student.document || '—')}</td>
-                        <td>${escapeHTML(student.fullname || '—')}</td>
-                        <td>${escapeHTML(student.program || '—')}</td>
-                        <td>${escapeHTML(student.semester ?? '—')}</td>
-                        <td>${escapeHTML(student.average ?? '—')}</td>
+                        <td>${escapeHTML(student.enrolment || 'â€”')}</td>
+                        <td>${escapeHTML(student.document || 'â€”')}</td>
+                        <td>${escapeHTML(student.fullname || 'â€”')}</td>
+                        <td>${escapeHTML(student.program || 'â€”')}</td>
+                        <td>${escapeHTML(student.semester ?? 'â€”')}</td>
+                        <td>${escapeHTML(student.average ?? 'â€”')}</td>
                         <td>
                             <span class="badge ${status.className}">
                                 ${escapeHTML(status.name)}
@@ -558,7 +557,7 @@
                 `;
 
                 showMessage(
-                    'Error de conexión. Verifica que la API de UniConnect esté iniciada.',
+                    'Error de conexiÃ³n. Verifica que la API de UniConnect estÃ© iniciada.',
                     'error'
                 );
 

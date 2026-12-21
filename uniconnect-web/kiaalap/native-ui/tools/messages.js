@@ -1,5 +1,4 @@
 import { fallback } from './links.js';
-import './workflow-labels.js';
 import { t, el, link, row, button, card, field, form, muted, notice, url, params, page, write } from './core.js';
 import { readMail, prepareDraft, saveDraft, sendDraft, discardDraft, listMail, setStarred, setArchived, markRead, archiveSelected } from './data/mail-store.js';
 import { readChats, saveChatDraft, sendChatDraft } from './data/chat-store.js';

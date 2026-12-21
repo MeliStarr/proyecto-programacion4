@@ -1,5 +1,3 @@
-import './tool-labels.js';
-import './workflow-labels.js';
 import { read, button, dialog, el, heading, link, muted, row, t, url } from './core.js';
 import { localLink, recordLink } from './links.js';
 import { activity, markActivityRead } from './data/workflow-activity.js';

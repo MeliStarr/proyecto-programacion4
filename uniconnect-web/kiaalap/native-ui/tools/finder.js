@@ -1,4 +1,3 @@
-import './tool-labels.js';
 import { adapter, t, el, button, row, url, read, write } from './core.js';
 import { localLink, dashboard } from './links.js';
 import pages from './pages.js';

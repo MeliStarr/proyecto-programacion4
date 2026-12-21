@@ -16,11 +16,11 @@ export function write(key, data) {
   catch { throw new Error(t('Browser storage is unavailable.')); }
 }
 export function t(value, vars = {}) {
-  const pos = { es: 0, ar: 1 }[document.documentElement.lang];
   const source = String(value ?? '');
-  const entry = window.legacyLabels?.[source.toLowerCase().trim().replace(/’/g, "'")];
-  const text = entry?.[pos] || source;
-  return text.replace(/\{(\w+)\}/g, (original, name) => Object.hasOwn(vars, name) ? vars[name] : original);
+
+  return source.replace(/\{(\w+)\}/g, (original, name) =>
+    Object.hasOwn(vars, name) ? vars[name] : original
+  );
 }
 export const el = (tag, cls = '', ...items) => {
   const node = document.createElement(tag);

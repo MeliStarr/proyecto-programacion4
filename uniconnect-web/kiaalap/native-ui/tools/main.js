@@ -1,4 +1,3 @@
-import './tool-labels.js';
 import { adapter, t, el, link, row, url, home, page, read, notice, params } from './core.js';
 
 import { registered } from './registered.js';

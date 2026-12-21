@@ -1,4 +1,3 @@
-import './workflow-labels.js';
 import { t, el, link, row, card, button, muted, url } from './core.js';
 import { readTasks, TASK_KEY } from './data/task-store.js';
 import { readEvents, CALENDAR_KEY } from './data/calendar-store.js';

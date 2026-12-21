@@ -1,4 +1,3 @@
-import './builder-labels.js';
 import { definitions as widgets, settings, widget } from './builder-widgets.js';
 import { interactive } from './builder-runtime.js';
 import { t, el, button, row, grid, card, metric, field, muted, table } from './core.js';

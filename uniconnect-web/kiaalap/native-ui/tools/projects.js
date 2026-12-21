@@ -1,4 +1,3 @@
-import './workflow-labels.js';
 import { calendarFile, reschedule } from './data/workflow-calendar.js';
 import { t, el, link, row, grid, button, card, field, form, muted, dialog, url, target, params, page, csv, adapter, download, notice } from './core.js';
 import { readTasks, taskAssigneeName, saveTask } from './data/task-store.js';

@@ -1,4 +1,3 @@
-import './tool-labels.js';
 import { t, el, link, row, grid, button, field, form, dialog } from './core.js';
 import { saveTask, deleteTask } from './data/task-store.js';
 import { readProjects, STAGES } from './data/project-store.js';
